@@ -1,19 +1,30 @@
 # 김정빈 · Backend Developer
 
-실제 문제(가족의 가게·일)에서 출발한 서비스를 설계부터 K8s 배포·운영까지 직접 수행해 온 Spring Boot 백엔드 개발자입니다.
-명지대학교 융합소프트웨어학과 응용소프트웨어전공 (2027. 02 졸업예정).
+직접 만든 서비스를 배포하고, 운영하면서 생긴 성능·장애 문제를 **측정으로 찾아 고치는** Spring Boot 백엔드 개발자입니다.
+명지대학교 융합소프트웨어학과 응용소프트웨어전공 (2027. 02 졸업예정) · 프람트테크놀로지 백엔드 인턴 (2026. 09 ~ 12)
 
-**주력**: Java · Spring Boot · PostgreSQL · Redis · Kubernetes / Docker · WebSocket/STOMP
+**주력** Java · Spring Boot · PostgreSQL · Redis · Kafka · Kubernetes(K3s) · Argo CD
 
 ## 대표 프로젝트
 
-- **[planmate](https://github.com/cow-planmate/Backend)** — 실시간 공동편집 여행 계획 플랫폼 (팀 백엔드 커밋 369/754). 실시간 협업 엔진을 [SharedSync](https://github.com/cow-planmate/sharedsync) 라이브러리로 분리해 JitPack 배포
-- **[kiosk](https://github.com/bapdodi/kiosk-backend)** — 부모님 가게를 위한 무인 주문 시스템. YOLOv8 비전 인식을 "검사만 하면 학습 데이터가 쌓이는" 자가학습 루프로 설계 (1인 개발)
-- **[aptbreaker](https://github.com/aptbreaker/backend)** — 실시간 멀티플레이 슈팅 게임 서버. 헥사고날 모놀리스를 4개 마이크로서비스(Kafka·gRPC·Redis)로 분리, 20Hz 서버 권위 판정
-- **SDV** — 현대자동차 산학협력 차량 OTA 기능플래그 플랫폼. 아티팩트 배포(Go)·Control-Plane(Java)·차량 에이전트(C++) 담당 ([3D 데모](https://github.com/bapdodi/sdv-demo))
-- **오픈소스** — Rust/WASM 한글(HWP) 뷰어 [rhwp](https://github.com/edwardkim/rhwp)에 기하 처리 버그 수정·기능 개선 PR 2건 머지 ([#192](https://github.com/edwardkim/rhwp/pull/192) · [#215](https://github.com/edwardkim/rhwp/pull/215))
-- **ML 연구** — 웹소설 원작 웹툰 흥행 예측 모델을 제1저자로 연구, KrAIS 2025 학술대회 발표 (이진 분류 AUC 0.85~0.87)
+### [planmate](https://github.com/cow-planmate) — 실시간 공동편집 여행 플랫폼 · 2025. 07 ~ 현재
+여러 명이 한 일정을 동시에 편집하는 서비스를 자체 K3s 클러스터에서 운영하고 있습니다. 백엔드 커밋 460/656(70%).
+- 단일 서버를 **Gateway · Backend-v2 · Community · Social · Notification · AI** 6개 서비스로 전환, 서비스 간 이벤트는 Kafka(3노드 KRaft), 규격은 공용 proto
+- 외부 API 호출이 트랜잭션 안에서 DB 커넥션을 잡던 구간을 **APM p50/p95**로 찾아 분리 (구글 API p95 730ms vs DB p50 3.3ms)
+- 조회수를 Redis에 모아 10초마다 반영해 인기 글 행 락 경합 해소, `pg_trgm` GIN 인덱스로 검색 풀스캔 제거
+- 운영 장애 수정: Redis Sentinel 재시작 루프(`ping` 94초 — 동기 DNS가 이벤트 루프를 막음 → tcpSocket probe), Kafka OOMKill(힙 = 컨테이너 limit)
 
-물리 서버 2대 + 클라우드 arm 노드로 하이브리드 Kubernetes 클러스터를 직접 구축해 위 서비스들을 실제 운영하고 있습니다.
+### [SharedSync](https://github.com/cow-planmate/sharedsync) — Spring Boot 실시간 공동편집 라이브러리
+planmate의 협업 엔진을 도메인 독립 라이브러리로 분리해 JitPack 배포. DB 채번 대기를 Redis ID 대기열로 제거.
 
-📧 arlawjdqls012@naver.com
+### [kiosk](https://github.com/bapdodi/kiosk-backend) — 무인 주문 시스템 · 1인 개발
+부모님 가게를 위해 4개 서비스를 단독 구축. 로컬 ERP를 MSSQL 서버로 이전해 실시간 연동, AWS 계정 정지 장애 이후 오프사이트 백업 + 매장 로컬 DB 폴백으로 이중화.
+
+### Infra — 하이브리드 K3s 클러스터
+물리 서버 2대 + Mac mini + Oracle Cloud + AWS = 5노드를 Tailscale로 묶어 위 서비스들을 직접 운영. Redis Sentinel·CNPG 자동 페일오버, Cloudflare Tunnel, GitOps(Argo CD).
+
+## 연구 · 오픈소스
+- **웹툰 흥행 예측** — 웹소설 원작 웹툰 1,225쌍으로 흥행 예측 모델 연구, 제1저자 · KrAIS 2025 (AUC 0.85~0.87)
+- **[rhwp](https://github.com/edwardkim/rhwp)** (Rust/WASM 한글 뷰어) — PR 2건 머지 ([#192](https://github.com/edwardkim/rhwp/pull/192) · [#215](https://github.com/edwardkim/rhwp/pull/215))
+
+📧 arlawjdqls012@naver.com · 🔗 [포트폴리오](https://portfolio.bapdodi.cloud/)
