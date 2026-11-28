@@ -25,6 +25,7 @@ planmate의 협업 엔진을 도메인 독립 라이브러리로 분리해 JitPa
 
 ## 연구 · 오픈소스
 - **웹툰 흥행 예측** — 웹소설 원작 웹툰 1,225쌍으로 흥행 예측 모델 연구, 제1저자 · KrAIS 2025 (AUC 0.85~0.87)
+- **[mlx-serve](https://github.com/ddalcu/mlx-serve)** (Apple Silicon LLM 추론 서버, Zig) — PR 머지 ([#1112](https://github.com/ddalcu/mlx-serve/pull/1112)): OpenAI 호환 API의 `logit_bias`가 조용히 무시되던 버그 수정
 - **[rhwp](https://github.com/edwardkim/rhwp)** (Rust/WASM 한글 뷰어) — PR 2건 머지 ([#192](https://github.com/edwardkim/rhwp/pull/192) · [#215](https://github.com/edwardkim/rhwp/pull/215))
 
 📧 arlawjdqls012@naver.com · 🔗 [포트폴리오](https://portfolio.bapdodi.cloud/)
