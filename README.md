@@ -11,7 +11,7 @@
 여러 명이 한 일정을 동시에 편집하는 서비스를 자체 K3s 클러스터에서 운영하고 있습니다. 백엔드 커밋 460/656(70%).
 - 단일 서버를 **Gateway · Backend-v2 · Community · Social · Notification · AI** 6개 서비스로 전환, 서비스 간 이벤트는 Kafka(3노드 KRaft), 규격은 공용 proto
 - 외부 API 호출이 트랜잭션 안에서 DB 커넥션을 잡던 구간을 **APM p50/p95**로 찾아 분리 (구글 API p95 730ms vs DB p50 3.3ms)
-- 조회수를 Redis에 모아 10초마다 반영해 인기 글 행 락 경합 해소, `pg_trgm` GIN 인덱스로 검색 풀스캔 제거
+- 조회수를 Redis에 모아 10초마다 반영해 인기 글 행 락 경합 해소 — k6 부하 테스트에서 10 VU p95 592 → 179ms, 락 대기 9 → 0, 200 VU 에러 0
 - 운영 장애 수정: Redis Sentinel 재시작 루프(`ping` 94초 — 동기 DNS가 이벤트 루프를 막음 → tcpSocket probe), Kafka OOMKill(힙 = 컨테이너 limit)
 
 ### [SharedSync](https://github.com/cow-planmate/sharedsync) — Spring Boot 실시간 공동편집 라이브러리
