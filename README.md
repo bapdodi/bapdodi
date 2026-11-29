@@ -15,7 +15,7 @@
 - 운영 장애 수정: Redis Sentinel 재시작 루프(`ping` 94초 — 동기 DNS가 이벤트 루프를 막음 → tcpSocket probe), Kafka OOMKill(힙 = 컨테이너 limit)
 
 ### [SharedSync](https://github.com/cow-planmate/sharedsync) — Spring Boot 실시간 공동편집 라이브러리
-planmate의 협업 엔진을 도메인 독립 라이브러리로 분리해 JitPack 배포. DB 채번 대기를 Redis ID 대기열로 제거.
+planmate의 협업 엔진을 도메인 독립 라이브러리로 분리해 JitPack 배포. STOMP + JSON에 raw WebSocket + protobuf 전송을 추가하고 두 전송이 같은 룸을 공유하게 해 무중단 전환([#5](https://github.com/Shared-Sync/SharedSync/pull/5)). DB 채번 대기를 Redis ID 대기열로 제거.
 
 ### [kiosk](https://github.com/bapdodi/kiosk-backend) — 무인 주문 시스템 · 1인 개발
 부모님 가게를 위해 4개 서비스를 단독 구축. 로컬 ERP를 MSSQL 서버로 이전해 실시간 연동, AWS 계정 정지 장애 이후 오프사이트 백업 + 매장 로컬 DB 폴백으로 이중화.
